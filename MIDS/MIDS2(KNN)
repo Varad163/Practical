@@ -1,0 +1,38 @@
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.neighbors import KNeighborsClassifier
+
+# Training data
+texts = [
+    "I love this movie",
+    "This is a great product",
+    "I am very happy",
+    "I hate this",
+    "This is terrible",
+    "I am very sad"
+]
+
+# Labels
+labels = ["Positive", "Positive", "Positive",
+          "Negative", "Negative", "Negative"]
+
+# Convert text to vectors
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(texts)
+
+# Create KNN model
+model = KNeighborsClassifier(n_neighbors=3)
+
+# Train model
+model.fit(X, labels)
+
+# Test sentence
+test = ["I love this product"]
+
+# Convert test sentence
+test_vector = vectorizer.transform(test)
+
+# Predict sentiment
+prediction = model.predict(test_vector)
+
+print("Sentence:", test[0])
+print("Predicted Sentiment:", prediction[0])

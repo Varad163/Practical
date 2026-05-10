@@ -1,0 +1,34 @@
+import numpy as np
+
+# Input patterns
+patterns = np.array([
+    [1, 1, 0, 0],
+    [1, 1, 0, 1],
+    [0, 0, 1, 1],
+    [0, 1, 1, 1]
+])
+
+# Vigilance parameter
+vigilance = 0.6
+
+# List to store clusters
+clusters = []
+
+# ART clustering process
+for i, pattern in enumerate(patterns):
+
+    matched = False
+
+    for j, cluster in enumerate(clusters):
+
+        # Similarity measure
+        similarity = np.sum(pattern == cluster) / len(pattern)
+
+        if similarity >= vigilance:
+            print(f"Pattern {i+1} belongs to Cluster {j+1}")
+            matched = True
+            break
+
+    if not matched:
+        clusters.append(pattern)
+        print(f"Pattern {i+1} creates new Cluster {len(clusters)}")
